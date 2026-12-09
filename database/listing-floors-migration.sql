@@ -1,0 +1,5 @@
+ALTER TABLE listings
+    ADD COLUMN floors TINYINT UNSIGNED NOT NULL DEFAULT 1 AFTER bathrooms;
+
+ALTER TABLE listing_edit_submissions
+    ADD COLUMN floors TINYINT UNSIGNED NOT NULL DEFAULT 1 AFTER bathrooms;

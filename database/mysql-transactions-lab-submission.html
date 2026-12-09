@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Services Database Lab</title>
+<style>
+  @page { size: Letter; margin: 0.65in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #172033; font: 10pt/1.45 "Segoe UI", Arial, sans-serif; }
+  h1 { margin: 0 0 4pt; font-size: 23pt; color: #12355b; }
+  h2 { margin: 18pt 0 7pt; padding-bottom: 4pt; border-bottom: 1px solid #cbd5e1; color: #12355b; font-size: 16pt; }
+  h3 { margin: 12pt 0 5pt; color: #1d4e75; font-size: 11pt; }
+  p { margin: 4pt 0 8pt; }
+  .subtitle { color: #526174; margin-bottom: 14pt; }
+  .notice { padding: 8pt 10pt; border-left: 3px solid #d28a16; background: #fff7e6; color: #62440d; }
+  .block { break-inside: avoid; margin: 7pt 0 10pt; }
+  .label { margin: 0 0 3pt; color: #526174; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  pre { margin: 0; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #d8dee8; border-radius: 3px; background: #f5f7fa; color: #182332; font: 8pt/1.35 Consolas, "Courier New", monospace; }
+  table { width: 100%; margin: 6pt 0 10pt; border-collapse: collapse; font-size: 8.5pt; }
+  th, td { padding: 4pt 6pt; border: 1px solid #cbd5e1; text-align: left; }
+  th { background: #eaf0f7; color: #12355b; }
+  .answer { padding: 6pt 8pt; margin: 5pt 0; background: #f1f7f2; border-left: 3px solid #32834a; }
+  .page { break-before: page; }
+  .small { color: #526174; font-size: 8pt; }
+  footer { margin-top: 16pt; padding-top: 5pt; border-top: 1px solid #cbd5e1; color: #64748b; font-size: 8pt; }
+</style>
+</head>
+<body>
+<h1>Student Services Database Lab</h1>
+<p class="subtitle">CRUD operations, views, and transactions · Database: <b>student_services_db</b></p>
+<p class="notice"><b>Evidence note:</b> This report contains SQL and result tables from a successful run on local XAMPP MariaDB 10.4.32. These are rendered execution results, not screenshots of phpMyAdmin or another database GUI. The accompanying <code>mysql-transactions-lab.sql</code> contains the complete executable script.</p>
+
+<h2>I. Database Setup</h2>
+<div class="block"><p class="label">SQL syntax used</p><pre>CREATE DATABASE IF NOT EXISTS student_services_db;
+USE student_services_db;
+
+CREATE TABLE students (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100) NOT NULL,
+    Course VARCHAR(20) NOT NULL,
+    YearLevel INT NOT NULL,
+    Balance DECIMAL(10, 2) NOT NULL
+) ENGINE=InnoDB;</pre></div>
+<h3>Initial dataset</h3>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>Course</th><th>YearLevel</th><th>Balance</th></tr></thead><tbody>
+<tr><td>101</td><td>Ana Cruz</td><td>BSIT</td><td>2</td><td>5000.00</td></tr>
+<tr><td>102</td><td>Ben Garcia</td><td>BSCS</td><td>1</td><td>4000.00</td></tr>
+<tr><td>103</td><td>Carla Lim</td><td>BSIT</td><td>3</td><td>3500.00</td></tr>
+<tr><td>104</td><td>David Tan</td><td>BSCS</td><td>2</td><td>4500.00</td></tr>
+<tr><td>105</td><td>Ella Ramos</td><td>BSIT</td><td>1</td><td>3000.00</td></tr>
+</tbody></table>
+
+<h2>II. CRUD Operations</h2>
+<h3>A. CREATE — Add Frank Reyes</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>INSERT INTO students (StudentID, StudentName, Course, YearLevel, Balance)
+VALUES (106, 'Frank Reyes', 'BSIT', 1, 6000.00);
+SELECT * FROM students WHERE StudentID = 106;</pre></div>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>Course</th><th>YearLevel</th><th>Balance</th></tr></thead><tbody><tr><td>106</td><td>Frank Reyes</td><td>BSIT</td><td>1</td><td>6000.00</td></tr></tbody></table>
+<div class="answer"><b>Answer:</b> Yes, Frank was successfully added.</div>
+
+<h3>B. READ — List students and filter BSIT</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>SELECT * FROM students;
+SELECT * FROM students WHERE Course = 'BSIT';
+SELECT StudentID, StudentName, YearLevel
+FROM students WHERE Course = 'BSIT';</pre></div>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>YearLevel (BSIT)</th></tr></thead><tbody>
+<tr><td>101</td><td>Ana Cruz</td><td>2</td></tr><tr><td>103</td><td>Carla Lim</td><td>3</td></tr><tr><td>105</td><td>Ella Ramos</td><td>1</td></tr><tr><td>106</td><td>Frank Reyes</td><td>1</td></tr>
+</tbody></table>
+<div class="answer"><b>Answer:</b> 4 BSIT students were stored at this point in the activity.</div>
+
+<h3>C. UPDATE — Change Ben to BSIT</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>UPDATE students SET Course = 'BSIT' WHERE StudentID = 102;
+SELECT * FROM students WHERE StudentID = 102;</pre></div>
+<div class="answer"><b>Answer:</b> Ben's course is BSIT.</div>
+
+<h3>D. DELETE — Remove Frank</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>DELETE FROM students WHERE StudentID = 106;
+SELECT * FROM students;</pre></div>
+<div class="answer"><b>Answer:</b> No. StudentID 106 no longer appears in the table.</div>
+
+<div class="page"></div>
+<h2>III. View: student_balance_view</h2>
+<div class="block"><p class="label">SQL syntax used</p><pre>CREATE VIEW student_balance_view AS
+SELECT StudentID, StudentName, Course, Balance
+FROM students
+WHERE Balance &gt; 3500.00;
+
+SELECT * FROM student_balance_view;
+SELECT StudentName, Balance FROM student_balance_view;
+SHOW CREATE VIEW student_balance_view;</pre></div>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>Course</th><th>Balance</th></tr></thead><tbody>
+<tr><td>101</td><td>Ana Cruz</td><td>BSIT</td><td>5000.00</td></tr>
+<tr><td>102</td><td>Ben Garcia</td><td>BSIT</td><td>4000.00</td></tr>
+<tr><td>104</td><td>David Tan</td><td>BSCS</td><td>4500.00</td></tr>
+</tbody></table>
+<div class="answer"><b>Answers:</b> A view is a named, reusable query that simplifies access to selected data. Ana Cruz, Ben Garcia, and David Tan appear because their balances are strictly greater than 3500.00. A normal view does not create another copy of the student records; it presents data from the underlying table.</div>
+
+<h2>IV. Transactions</h2>
+<h3>Scenario 1 — Ana's payment committed</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>START TRANSACTION;
+UPDATE students SET Balance = Balance - 1000.00 WHERE StudentID = 101;
+COMMIT;
+SELECT * FROM students WHERE StudentID = 101;</pre></div>
+<p><b>Result:</b> Ana's balance is 4000.00.</p>
+
+<h3>Scenario 2 — David's incorrect payment rolled back</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>START TRANSACTION;
+UPDATE students SET Balance = Balance - 500.00 WHERE StudentID = 104;
+ROLLBACK;
+SELECT * FROM students WHERE StudentID = 104;</pre></div>
+<p><b>Result:</b> David's balance remains 4500.00. It did not change permanently; ROLLBACK prevented the update from being saved.</p>
+
+<div class="page"></div>
+<h3>Scenario 3 — Carla's related changes committed together</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>START TRANSACTION;
+UPDATE students SET Course = 'BSCS' WHERE StudentID = 103;
+UPDATE students SET YearLevel = 4 WHERE StudentID = 103;
+UPDATE students SET Balance = Balance - 500.00 WHERE StudentID = 103;
+COMMIT;
+SELECT * FROM students WHERE StudentID = 103;</pre></div>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>Course</th><th>YearLevel</th><th>Balance</th></tr></thead><tbody><tr><td>103</td><td>Carla Lim</td><td>BSCS</td><td>4</td><td>3000.00</td></tr></tbody></table>
+<div class="answer"><b>Answers:</b> New course: BSCS. New year level: 4. New balance: 3000.00. Yes, all three changes were saved together.</div>
+
+<h3>Scenario 4 — Ella's failed payment rolled back</h3>
+<div class="block"><p class="label">SQL syntax used</p><pre>START TRANSACTION;
+UPDATE students SET Course = 'BSCS' WHERE StudentID = 105;
+UPDATE students SET Balance = Balance - 1000.00 WHERE StudentID = 105;
+-- Simulated payment problem
+ROLLBACK;
+SELECT * FROM students WHERE StudentID = 105;</pre></div>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>Course</th><th>YearLevel</th><th>Balance</th></tr></thead><tbody><tr><td>105</td><td>Ella Ramos</td><td>BSIT</td><td>1</td><td>3000.00</td></tr></tbody></table>
+<div class="answer"><b>Answers:</b> Ella's course and balance did not change permanently. Both operations belonged to the same transaction, so ROLLBACK cancelled both.</div>
+
+<h2>V. Final Database Check</h2>
+<div class="block"><p class="label">SQL syntax used</p><pre>SELECT * FROM students;
+SELECT * FROM student_balance_view;</pre></div>
+<h3>Final students table</h3>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>Course</th><th>YearLevel</th><th>Balance</th></tr></thead><tbody>
+<tr><td>101</td><td>Ana Cruz</td><td>BSIT</td><td>2</td><td>4000.00</td></tr>
+<tr><td>102</td><td>Ben Garcia</td><td>BSIT</td><td>1</td><td>4000.00</td></tr>
+<tr><td>103</td><td>Carla Lim</td><td>BSCS</td><td>4</td><td>3000.00</td></tr>
+<tr><td>104</td><td>David Tan</td><td>BSCS</td><td>2</td><td>4500.00</td></tr>
+<tr><td>105</td><td>Ella Ramos</td><td>BSIT</td><td>1</td><td>3000.00</td></tr>
+</tbody></table>
+<h3>Final student_balance_view</h3>
+<table><thead><tr><th>StudentID</th><th>StudentName</th><th>Course</th><th>Balance</th></tr></thead><tbody>
+<tr><td>101</td><td>Ana Cruz</td><td>BSIT</td><td>4000.00</td></tr>
+<tr><td>102</td><td>Ben Garcia</td><td>BSIT</td><td>4000.00</td></tr>
+<tr><td>104</td><td>David Tan</td><td>BSCS</td><td>4500.00</td></tr>
+</tbody></table>
+
+<h3>Final questions</h3>
+<div class="answer"><b>Table vs. view:</b> The table stores all current student rows and fields. The view presents only the selected columns and rows matching Balance &gt; 3500.00; it reflects current table data.</div>
+<div class="answer"><b>CRUD operations:</b> Frank's insert and delete and Ben's course update were executed as separate autocommitted statements. Frank's row is absent in the final state because it was subsequently deleted. Read operations did not change data.</div>
+<div class="answer"><b>COMMIT:</b> Transaction Scenarios 1 (Ana) and 3 (Carla).</div>
+<div class="answer"><b>ROLLBACK:</b> Transaction Scenarios 2 (David) and 4 (Ella).</div>
+<div class="answer"><b>Why transactions matter:</b> They group related changes atomically, so all approved operations can be saved together or all discarded if a problem occurs, avoiding partially applied requests.</div>
+
+<footer>Complete SQL source: database/mysql-transactions-lab.sql · Results shown here were verified by executing that script against the local database.</footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+ALTER TABLE listings
+    ADD COLUMN image_url VARCHAR(2048) DEFAULT NULL AFTER bathrooms;
